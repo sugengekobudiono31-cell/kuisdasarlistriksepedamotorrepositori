@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuis Dasar Kelistrikan dan Elektronika Otomotif</title>
+<meta name="claude:search" content="Kuis pilihan ganda interaktif berisi 10 soal Dasar Kelistrikan dan Elektronika Otomotif untuk siswa kelas X Teknik Sepeda Motor (TSM). Siswa menjawab satu soal per layar, melihat benar atau salah beserta penjelasan, lalu melihat skor akhir dan bisa mengulang. Tampilan cerah dan nyaman di HP.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fff8e1; --card:#ffffff; --ink:#1b2a41; --muted:#5b6b82;
+  --blue:#1d5fd1; --blue-soft:#e6efff; --yellow:#ffc928; --yellow-deep:#e5a900;
+  --ok:#1a9e55; --ok-soft:#dcf7e8; --bad:#d93a3a; --bad-soft:#ffe3e3;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0; min-height:100vh; background:var(--bg); color:var(--ink);
+  font-family:"Nunito","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px; line-height:1.5;
+  background-image:repeating-linear-gradient(45deg,transparent 0 18px,rgba(255,201,40,.18) 18px 36px);
+}
+.app{max-width:560px; margin:0 auto; padding:16px 16px 32px}
+header.top{
+  background:var(--blue); color:#fff; border-radius:20px; padding:16px 18px;
+  display:flex; gap:12px; align-items:center; border-bottom:5px solid var(--yellow);
+}
+header.top .bolt{font-size:34px; line-height:1}
+header.top h1{font-size:18px; margin:0; line-height:1.25}
+header.top p{margin:2px 0 0; font-size:13px; opacity:.9}
+.card{background:var(--card); border-radius:20px; padding:20px 18px; margin-top:16px; box-shadow:0 4px 0 rgba(27,42,65,.08); border:2px solid #f1e3b0}
+.hidden{display:none}
+.progress-row{display:flex; justify-content:space-between; font-weight:800; font-size:14px; color:var(--muted)}
+.bar{height:12px; background:var(--blue-soft); border-radius:99px; margin:8px 0 16px; overflow:hidden}
+.bar span{display:block; height:100%; width:0; background:var(--yellow); border-radius:99px; transition:width .35s}
+.q{font-size:19px; font-weight:800; line-height:1.4; margin:0 0 16px}
+.opts{display:grid; gap:10px}
+.opt{
+  display:flex; gap:12px; align-items:flex-start; width:100%; text-align:left;
+  font:inherit; font-weight:600; color:var(--ink); background:#fff;
+  border:2px solid #c9d6ee; border-radius:14px; padding:12px 14px; min-height:52px; cursor:pointer;
+}
+.opt .l{flex:none; width:30px; height:30px; border-radius:50%; background:var(--blue-soft); color:var(--blue); display:grid; place-items:center; font-weight:800; font-size:15px}
+.opt:hover:not(:disabled){border-color:var(--blue); background:#f5f9ff}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok); background:var(--ok-soft)}
+.opt.ok .l{background:var(--ok); color:#fff}
+.opt.bad{border-color:var(--bad); background:var(--bad-soft)}
+.opt.bad .l{background:var(--bad); color:#fff}
+.opt.dim{opacity:.6}
+:focus-visible{outline:3px solid var(--blue); outline-offset:2px}
+.fb{margin-top:16px; border-radius:14px; padding:14px 16px; font-size:16px}
+.fb.ok{background:var(--ok-soft); border-left:6px solid var(--ok)}
+.fb.bad{background:var(--bad-soft); border-left:6px solid var(--bad)}
+.fb strong{display:block; font-size:18px; margin-bottom:2px}
+.btn{
+  display:block; width:100%; margin-top:16px; font:inherit; font-weight:800; font-size:18px;
+  background:var(--yellow); color:var(--ink); border:0; border-bottom:5px solid var(--yellow-deep);
+  border-radius:14px; padding:14px; cursor:pointer;
+}
+.btn:active{transform:translateY(2px); border-bottom-width:3px}
+.btn.blue{background:var(--blue); color:#fff; border-bottom-color:#12408f}
+.center{text-align:center}
+.big{font-size:64px; font-weight:800; color:var(--blue); line-height:1.1; margin:8px 0}
+.emoji{font-size:56px}
+.intro ul{padding-left:20px; margin:12px 0}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="bolt" aria-hidden="true">⚡</div>
+    <div>
+      <h1>Kuis Dasar Kelistrikan dan Elektronika Otomotif</h1>
+      <p>Kelas X TSM · 10 soal pilihan ganda</p>
+    </div>
+  </header>
+
+  <section id="start" class="card intro">
+    <h2 style="margin:0 0 4px">Siap uji pemahamanmu?</h2>
+    <ul>
+      <li>Ada 10 soal, satu soal di tiap layar.</li>
+      <li>Pilih satu jawaban, lalu lihat benar atau salahnya.</li>
+      <li>Baca penjelasannya supaya makin paham.</li>
+    </ul>
+    <button class="btn blue" id="btnStart" type="button">Mulai kuis</button>
+  </section>
+
+  <section id="quiz" class="card hidden" aria-live="polite">
+    <div class="progress-row"><span id="no">Soal 1 dari 10</span><span id="sc">Skor: 0</span></div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="10" id="pb"><span id="pf"></span></div>
+    <p class="q" id="q"></p>
+    <div class="opts" id="opts"></div>
+    <div id="fb" class="fb hidden"></div>
+    <button class="btn hidden" id="next" type="button">Soal berikutnya</button>
+  </section>
+
+  <section id="result" class="card center hidden">
+    <div class="emoji" id="rEmoji" aria-hidden="true"></div>
+    <h2 style="margin:4px 0" id="rTitle"></h2>
+    <div class="big"><span id="rScore">0</span><span style="font-size:28px;color:var(--muted)">/10</span></div>
+    <p id="rMsg" style="margin:0"></p>
+    <button class="btn blue" id="again" type="button">Ulangi</button>
+  </section>
+</main>
+
+<script>
+var DATA=[
+{q:"Apa satuan dari kuat arus listrik?",o:["Volt","Ampere","Ohm","Watt"],a:1,e:"Kuat arus listrik diukur dalam Ampere (A). Volt untuk tegangan, Ohm untuk tahanan, Watt untuk daya."},
+{q:"Satuan tahanan (hambatan) listrik adalah …",o:["Ampere","Volt","Ohm","Henry"],a:2,e:"Tahanan atau hambatan listrik diukur dalam Ohm (Ω). Semakin besar nilainya, semakin sulit arus mengalir."},
+{q:"Aki 12 V dihubungkan ke lampu dengan tahanan 4 Ω. Berapa arus yang mengalir?",o:["0,33 A","8 A","48 A","3 A"],a:3,e:"Hukum Ohm: I = V ÷ R = 12 ÷ 4 = 3 Ampere."},
+{q:"Tegangan aki yang umum dipakai pada sepeda motor dan mobil penumpang adalah …",o:["1,5 V","5 V","24 V","12 V"],a:3,e:"Sistem kelistrikan sepeda motor dan mobil penumpang umumnya memakai aki 12 Volt. Truk besar sering memakai 24 V."},
+{q:"Alat yang tepat untuk mengukur tahanan komponen adalah …",o:["Voltmeter","Ohmmeter","Amperemeter","Tachometer"],a:1,e:"Ohmmeter mengukur tahanan. Pada multimeter, pilih posisi Ω dan pastikan komponen tidak sedang dialiri arus."},
+{q:"Apa fungsi utama dioda pada rangkaian kelistrikan?",o:["Menyimpan muatan listrik","Menaikkan tegangan","Mengalirkan arus hanya satu arah","Mengubah arus menjadi panas"],a:2,e:"Dioda hanya meneruskan arus satu arah. Pada alternator, dioda mengubah arus bolak-balik (AC) menjadi arus searah (DC)."},
+{q:"Apa fungsi sekering (fuse) pada kendaraan?",o:["Memutus arus saat berlebih agar kabel dan komponen aman","Menyimpan arus cadangan","Menambah tegangan aki","Mengatur terang lampu"],a:0,e:"Kawat dalam sekering akan putus bila arus melebihi batasnya, sehingga kabel tidak terbakar. Ganti selalu dengan sekering yang ampere-nya sama."},
+{q:"Pada rangkaian seri, besaran yang sama di setiap beban adalah …",o:["Tegangan","Tahanan","Daya","Kuat arus"],a:3,e:"Pada rangkaian seri hanya ada satu jalur, jadi kuat arus yang melewati setiap beban sama besar. Tegangan akan terbagi."},
+{q:"Apa fungsi relay pada sistem kelistrikan kendaraan?",o:["Menyimpan listrik","Saklar elektromagnetik: arus kecil mengontrol arus besar","Mengubah AC menjadi DC","Mengukur tegangan aki"],a:1,e:"Relay memakai arus kecil dari saklar untuk menarik kontak yang mengalirkan arus besar, misalnya ke klakson atau lampu utama. Saklar jadi tidak cepat rusak."},
+{q:"Bahan berikut yang termasuk isolator adalah …",o:["Tembaga","Aluminium","Karet","Besi"],a:2,e:"Karet tidak menghantarkan listrik, maka dipakai sebagai pembungkus kabel. Tembaga, aluminium, dan besi adalah konduktor."}
+];
+var idx=0,score=0,locked=false;
+var $=function(i){return document.getElementById(i)};
+function show(id){["start","quiz","result"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)});window.scrollTo(0,0)}
+function load(){
+  var d=DATA[idx];locked=false;
+  $("no").textContent="Soal "+(idx+1)+" dari "+DATA.length;
+  $("sc").textContent="Skor: "+score;
+  $("pf").style.width=(idx/DATA.length*100)+"%";
+  $("pb").setAttribute("aria-valuenow",idx);
+  $("q").textContent=d.q;
+  $("fb").className="fb hidden";
+  $("next").className="btn hidden";
+  var box=$("opts");box.innerHTML="";
+  d.o.forEach(function(t,i){
+    var b=document.createElement("button");
+    b.type="button";b.className="opt";
+    var l=document.createElement("span");l.className="l";l.textContent="ABCD".charAt(i);
+    var s=document.createElement("span");s.textContent=t;
+    b.appendChild(l);b.appendChild(s);
+    b.onclick=function(){pick(i)};
+    box.appendChild(b);
+  });
+}
+function pick(i){
+  if(locked)return;locked=true;
+  var d=DATA[idx],btns=$("opts").children,right=i===d.a;
+  if(right)score++;
+  for(var k=0;k<btns.length;k++){
+    btns[k].disabled=true;
+    if(k===d.a)btns[k].classList.add("ok");
+    else if(k===i)btns[k].classList.add("bad");
+    else btns[k].classList.add("dim");
+  }
+  var fb=$("fb");
+  fb.className="fb "+(right?"ok":"bad");
+  fb.innerHTML="";
+  var st=document.createElement("strong");
+  st.textContent=right?"✅ Benar!":"❌ Belum tepat";
+  var p=document.createElement("span");
+  p.textContent=(right?"":"Jawaban yang benar: "+"ABCD".charAt(d.a)+". ")+d.e;
+  fb.appendChild(st);fb.appendChild(p);
+  $("sc").textContent="Skor: "+score;
+  $("pf").style.width=((idx+1)/DATA.length*100)+"%";
+  var n=$("next");
+  n.textContent=idx===DATA.length-1?"Lihat hasil":"Soal berikutnya";
+  n.className="btn";
+  n.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function finish(){
+  var e,t,m;
+  if(score>=9){e="🏆";t="Luar biasa!";m="Pemahaman dasar kelistrikanmu sudah sangat kuat."}
+  else if(score>=7){e="🎉";t="Bagus sekali!";m="Sedikit lagi sempurna. Coba pelajari soal yang masih salah."}
+  else if(score>=5){e="💪";t="Lumayan, terus berlatih!";m="Baca ulang materi, lalu coba lagi."}
+  else{e="📘";t="Ayo belajar lagi!";m="Pelajari kembali materi dasar kelistrikan, lalu ulangi kuisnya."}
+  $("rEmoji").textContent=e;$("rTitle").textContent=t;
+  $("rScore").textContent=score;$("rMsg").textContent=m;
+  show("result");
+}
+$("btnStart").onclick=function(){idx=0;score=0;show("quiz");load()};
+$("next").onclick=function(){
+  if(idx<DATA.length-1){idx++;load();window.scrollTo(0,0)}else finish();
+};
+$("again").onclick=function(){idx=0;score=0;show("quiz");load()};
+</script>
+</body>
+</html>
